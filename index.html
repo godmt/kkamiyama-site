@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kkamiyama | Personal Systems & AI Pipelines</title>
+  <meta name="description" content="kkamiyama.com — 個人用の小さなサービスとAIパイプラインの実験場。情報収集、分類、要約、配信をシンプルに積み上げています。" />
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --fg: #e9eefc;
+      --muted: rgba(233,238,252,.72);
+      --card: rgba(255,255,255,.06);
+      --line: rgba(255,255,255,.12);
+      --accent: rgba(140,175,255,.95);
+      --accent2: rgba(255,140,210,.75);
+      --shadow: 0 12px 40px rgba(0,0,0,.45);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--fg);
+      font-family: var(--sans);
+      background:
+        radial-gradient(1000px 500px at 10% 0%, rgba(140,175,255,.24), transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, rgba(255,140,210,.18), transparent 60%),
+        radial-gradient(900px 700px at 60% 120%, rgba(120,255,200,.10), transparent 60%),
+        var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--fg); text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,.35); }
+    a:hover { border-bottom-color: rgba(255,255,255,.75); }
+    header {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 56px 20px 24px;
+    }
+    .badge {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      backdrop-filter: blur(10px);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 18px rgba(140,175,255,.45);
+    }
+    h1 {
+      margin: 18px 0 8px;
+      font-size: clamp(30px, 4.2vw, 46px);
+      letter-spacing: .2px;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 72ch;
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 20px 70px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .card {
+      grid-column: span 12;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 18px 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      letter-spacing: .2px;
+    }
+    .card p, .card li { color: var(--muted); font-size: 14px; }
+    ul { margin: 10px 0 0; padding-left: 20px; }
+    code, .mono { font-family: var(--mono); }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      font-size: 12px;
+      color: var(--muted);
+      margin: 6px 6px 0 0;
+    }
+    .k {
+      width: 18px; height: 18px; border-radius: 6px;
+      background: rgba(140,175,255,.20);
+      border: 1px solid rgba(140,175,255,.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: rgba(233,238,252,.9);
+    }
+    footer {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px 50px;
+      color: rgba(233,238,252,.55);
+      font-size: 12.5px;
+    }
+    .tiny { font-size: 12px; color: rgba(233,238,252,.55); }
+    @media (max-width: 860px) {
+      .grid2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="badge"><span class="dot"></span><span>kkamiyama.com / personal playground</span></div>
+    <h1>Small systems, sharp edges.</h1>
+    <p class="lead">
+      ここは <span class="mono">kkamiyama</span> の実験場です。<br/>
+      いくつかの個人用サービスを、できるだけシンプルに、低コストに、長く運用できる形で作っています。
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>今やっていること</h2>
+      <div class="grid2">
+        <div>
+          <p>
+            <span class="mono">AI / Robotics / IT / Games / VTuber</span> などの情報を、ソース登録から巡回、分類、重複統合、保存、通知まで一気通貫で扱う “情報収集パイプライン” を育てています。
+          </p>
+          <ul>
+            <li><span class="mono">Decide</span> で <span class="mono">NEW / UPDATE / DUP / DROP</span> を判定</li>
+            <li>ソースは混在前提。記事単位で分類し、優先順位でルーティング</li>
+            <li>要約は独立プロンプトで、後から分野特化に拡張できる構造</li>
+          </ul>
+        </div>
+        <div>
+          <p>
+            UGC×LLM（ユーザー生成×大規模言語モデル）領域の “作る人が増える” 仕組みを好んで設計します。
+            モジュール化、薄い契約（Schema-lite）運用、ログからの継続改善が得意分野です。
+          </p>
+          <div>
+            <span class="pill"><span class="k">⚙</span> Cloudflare Workers</span>
+            <span class="pill"><span class="k">☁</span> Pages / R2</span>
+            <span class="pill"><span class="k">🗃</span> D1 / KV</span>
+            <span class="pill"><span class="k">🧪</span> TypeScript / Python</span>
+            <span class="pill"><span class="k">🧠</span> LLM orchestration</span>
+          </div>
+          <p class="tiny">※このページ自体は個人の紹介用で、個人情報は載せません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>作ろうとしているサービス群（予定）</h2>
+      <ul>
+        <li><b>registry</b>: 情報源レジストリと巡回、差分検出、品質観測</li>
+        <li><b>digest</b>: 分類済みの話題をまとめて通知（Discordなど）</li>
+        <li><b>assets</b>: 個人用の小さな配布ストレージ（静的）</li>
+      </ul>
+      <p class="tiny">
+        サブドメインは <span class="mono">registry. / digest. / assets. / admin.</span> のように役割で分ける予定です。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>リンク</h2>
+      <p class="tiny">
+        公開リンクは必要に応じて追加します。いまは静かに整備中。
+      </p>
+      <ul>
+        <li>GitHub: <span class="mono">coming soon</span></li>
+        <li>Status: <span class="mono">coming soon</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div>© kkamiyama. Built on Cloudflare Pages.</div>
+  </footer>
+</body>
+</html>
